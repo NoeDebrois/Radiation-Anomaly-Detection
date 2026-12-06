@@ -6,7 +6,8 @@ the school's L2S laboratory (Laboratoire des Signaux et Systèmes).
 
 **Authors:** Noé Debrois, Damien Bouet, Pierre Chardin, Marion Poirier.
 
-The signal is sampled every minute, with temperature, humidity and pressure recorded alongside. We built two
+The data are 2015 measurements, one point per minute over four months, with temperature, humidity and pressure
+recorded alongside. We built two
 complementary detectors:
 
 | | Approach 1: Matrix Profile | Approach 2: LSTM forecasting |
@@ -32,7 +33,7 @@ Together, the two notebooks can raise an alarm when the signal deviates, and say
   dimensions that give the most similar multi-dimensional motif. Gamma radiation turned out to share few motifs with
   the weather variables.
 - **Classification.** We extract the *N* deepest local minima of the profile and cluster the motifs with **k-means**.
-  The elbow method chooses the number of clusters: 3 on the real signal, shaped as a bump at the start, in the middle
+  The silhouette score chooses the number of clusters (time-series k-means, `tslearn`): 3 on the real signal, shaped as a bump at the start, in the middle
   or at the end of the window.
 - **Validation on synthetic signals.** We generated signals with planted motifs (noisy, stretched in time and
   amplitude), so the true positions are known:
@@ -67,8 +68,8 @@ Together, the two notebooks can raise an alarm when the signal deviates, and say
 
 ## Running the notebooks
 
-The notebooks were run with Python 3, `stumpy`, `tensorflow` (Keras), `scikit-learn`, `statsmodels`, `pandas` and
-`matplotlib`. The measurement data came from the laboratory and are not included. The comments in the notebooks are in French.
+The notebooks were run with Python 3, `stumpy`, `tensorflow` (Keras), `tslearn`, `scikit-learn`, `statsmodels`, `pandas` and
+`matplotlib`. The measurement files (`donnees/`) are not included in the repository. The comments in the notebooks are in French.
 
 ## References
 
